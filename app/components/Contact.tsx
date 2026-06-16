@@ -25,13 +25,27 @@ export default function Contact() {
     
     setStatus("submitting");
 
-    // Simulate an API submission latency
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
-    setStatus("success");
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-    // Reset success message after 5 seconds
+      if (response.ok) {
+        setStatus("success");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      console.error("Failed to send message:", error);
+      setStatus("error");
+    }
+
+    // Reset status after 5 seconds
     setTimeout(() => {
       setStatus("idle");
     }, 5000);
