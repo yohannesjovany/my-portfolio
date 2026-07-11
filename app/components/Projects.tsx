@@ -38,7 +38,7 @@ export default function Projects() {
     {
       title: "Sheqlee",
       role: "Frontend Engineer",
-      demoUrl: "https://sheqlee-30sqt4usv-yohannes-weldays-projects.vercel.app/",
+      demoUrl: "https://sheqlee.vercel.app/",
       tech: ["React.js", "CSS Modules", "Redux", "Application State"],
       domain: "Freelance Ecosystem",
       icon: (
